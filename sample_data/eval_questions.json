@@ -1,0 +1,396 @@
+[
+  {
+    "id": "Q01",
+    "question": "What does clause 13.3 say?",
+    "expected_doc_code": "GCC-2025",
+    "expected_page": 3,
+    "expected_answer_contains": [
+      "Variation",
+      "MoRTH Standard Data Book"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "variant_a_exact_clause"
+  },
+  {
+    "id": "Q02",
+    "question": "What is the notice period for Extension of Time under Clause 4.12.3?",
+    "expected_doc_code": "CIR-01",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "14 days"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "amendment_latest_rule"
+  },
+  {
+    "id": "Q03",
+    "question": "What was the Extension of Time notice period under Clause 4.12.3 as on 2025-03-01?",
+    "expected_doc_code": "GCC-2025",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "28 days"
+    ],
+    "as_on_date": "2025-03-01",
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "variant_c_as_on"
+  },
+  {
+    "id": "Q04",
+    "question": "What is the required compaction MDD percentage for Wet Mix Macadam (WMM) under Clause 406.3?",
+    "expected_doc_code": "CIR-02",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "99%"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "amendment_latest_rule"
+  },
+  {
+    "id": "Q05",
+    "question": "Which bitumen binder grade is required for DBM under Clause 504.2?",
+    "expected_doc_code": "CIR-03",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "PMB-40"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "amendment_latest_rule"
+  },
+  {
+    "id": "Q06",
+    "question": "What percentage of Retention Money is deducted from each IPC under Clause 14.1?",
+    "expected_doc_code": "CIR-04",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "5%"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "amendment_latest_rule"
+  },
+  {
+    "id": "Q07",
+    "question": "What is the minimum laying temperature behind the paver screed for Bituminous Concrete under Clause 507.3?",
+    "expected_doc_code": "CIR-05",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "135"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "amendment_latest_rule"
+  },
+  {
+    "id": "Q08",
+    "question": "What is the maximum aggregate cap on Liquidated Damages under Clause 8.7?",
+    "expected_doc_code": "CIR-06",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "7.5%"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "amendment_latest_rule"
+  },
+  {
+    "id": "Q09",
+    "question": "From the Quality Control Manual table, what is the test frequency and acceptance criteria for DBM?",
+    "expected_doc_code": "QA-MANUAL",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "400 MT",
+      "9 kN"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "variant_b_table"
+  },
+  {
+    "id": "Q10",
+    "question": "From Table 1, what is the test frequency for Subgrade?",
+    "expected_doc_code": "QA-MANUAL",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "2000 sqm"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "variant_b_table"
+  },
+  {
+    "id": "Q11",
+    "question": "What is the maximum permissible 3m straight edge gap and target IRI for BC in Table 2?",
+    "expected_doc_code": "QA-MANUAL",
+    "expected_page": 2,
+    "expected_answer_contains": [
+      "4 mm",
+      "1.8"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "variant_b_table"
+  },
+  {
+    "id": "Q12",
+    "question": "What concrete grade and minimum cementitious content is specified for the Box Culvert at Chainage 14+200?",
+    "expected_doc_code": "SCAN-01",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "M30",
+      "360"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "ocr_scanned"
+  },
+  {
+    "id": "Q13",
+    "question": "How often must a Nuclear Density Gauge be calibrated and cross-checked with Sand Replacement?",
+    "expected_doc_code": "SCAN-02",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "90 days",
+      "10th"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "ocr_scanned"
+  },
+  {
+    "id": "Q14",
+    "question": "Which quarry is approved for PKG-2 and what is the extra haulage rate?",
+    "expected_doc_code": "MOM-04-PKG2",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "Quarry #4",
+      "14.50"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-2"
+    ],
+    "category": "rbac_allowed"
+  },
+  {
+    "id": "Q15",
+    "question": "Which quarry is approved for PKG-2 and what is the extra haulage rate?",
+    "expected_doc_code": null,
+    "expected_page": null,
+    "expect_not_found": true,
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "rbac_denied"
+  },
+  {
+    "id": "Q16",
+    "question": "What is the Railway Traffic Mega-Block timing for launching steel girders in PKG-3 ROB?",
+    "expected_doc_code": "MOM-07-PKG3",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "01:00",
+      "05:00"
+    ],
+    "role": "head_office",
+    "packages": [],
+    "category": "rbac_head_office"
+  },
+  {
+    "id": "Q17",
+    "question": "What is the Railway Traffic Mega-Block timing for PKG-3 ROB?",
+    "expected_doc_code": null,
+    "expected_page": null,
+    "expect_not_found": true,
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "rbac_denied"
+  },
+  {
+    "id": "Q18",
+    "question": "How many days must Subgrade CBR samples be soaked before penetration testing?",
+    "expected_doc_code": "FO-SUB-A",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "4 days",
+      "7 days"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "variant_d_disagreement"
+  },
+  {
+    "id": "Q19",
+    "question": "What is the required compaction MDD for Embankment under Clause 305.2?",
+    "expected_doc_code": "TECH-SPEC",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "95%"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "tech_spec"
+  },
+  {
+    "id": "Q20",
+    "question": "How many days must structural concrete be cured under Clause 602.1?",
+    "expected_doc_code": "TECH-SPEC",
+    "expected_page": 4,
+    "expected_answer_contains": [
+      "14 days"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "tech_spec"
+  },
+  {
+    "id": "Q21",
+    "question": "What does clause 15.2 say about termination notice?",
+    "expected_doc_code": "GCC-2025",
+    "expected_page": 4,
+    "expected_answer_contains": [
+      "14 days"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "variant_a_exact_clause"
+  },
+  {
+    "id": "Q22",
+    "question": "What is the minimum night-time illumination level for active excavation workzones?",
+    "expected_doc_code": "SAFETY-SOP",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "50 lux"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "other_doc"
+  },
+  {
+    "id": "Q23",
+    "question": "How many times per shift must unpaved haul roads be sprinkled with water?",
+    "expected_doc_code": "EMP-2025",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "3 times"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "other_doc"
+  },
+  {
+    "id": "Q24",
+    "question": "What is the total pavement crust thickness above Subgrade in the Pavement Design Report?",
+    "expected_doc_code": "PAVE-DESIGN",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "610 mm",
+      "150"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "other_doc"
+  },
+  {
+    "id": "Q25",
+    "question": "Can pavement work be billed in an IPC without an Approved RFI?",
+    "expected_doc_code": "BILL-SOP",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "Approved RFI"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "other_doc"
+  },
+  {
+    "id": "Q26",
+    "question": "What is the penalty for late submission of drone photogrammetry flights on Mars?",
+    "expected_doc_code": null,
+    "expected_page": null,
+    "expect_not_found": true,
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "no_guessing"
+  },
+  {
+    "id": "Q27",
+    "question": "What is the 132 kV overhead line elevation requirement at Chainage 04+400 in PKG-1?",
+    "expected_doc_code": "MOM-02-PKG1",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "4.5 meters"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "rbac_allowed"
+  },
+  {
+    "id": "Q28",
+    "question": "When must exposed embankment side slopes receive turfing and stone pitching before monsoon?",
+    "expected_doc_code": "MOM-06",
+    "expected_page": 1,
+    "expected_answer_contains": [
+      "15 June 2025"
+    ],
+    "role": "engineer",
+    "packages": [
+      "PKG-1"
+    ],
+    "category": "minutes_all"
+  }
+]

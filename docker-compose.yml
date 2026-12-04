@@ -1,0 +1,60 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: rodic-rag-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rodic}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rodic_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-rodic_rag}
+    ports:
+      - "15432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rodic} -d ${POSTGRES_DB:-rodic_rag}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: rodic-rag-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://${POSTGRES_USER:-rodic}:${POSTGRES_PASSWORD:-rodic_pass}@db:5432/${POSTGRES_DB:-rodic_rag}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-768}
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-in-production-rodic-rag}
+      UPLOAD_DIR: /app/storage/pdfs
+      SAMPLE_DATA_DIR: /app/sample_data
+      AUTO_SEED_SAMPLE_DATA: "true"
+    ports:
+      - "4000:4000"
+    volumes:
+      - pdf_storage:/app/storage/pdfs
+      - ./sample_data:/app/sample_data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rodic-rag-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
+  pdf_storage:

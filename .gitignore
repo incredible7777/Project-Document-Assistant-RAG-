@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+backend/storage/
+backend/*.traineddata
+*.traineddata
+sample_data/eval_report.json
