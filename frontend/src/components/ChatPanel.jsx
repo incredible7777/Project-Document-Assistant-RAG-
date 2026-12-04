@@ -96,6 +96,7 @@ export default function ChatPanel({ user, onOpenCitation }) {
   const [feedbackDraft, setFeedbackDraft] = useState(null);
 
   const bottomRef = useRef(null);
+  const skipNextFetchRef = useRef(false);
 
   const loadConversations = async () => {
     try {
@@ -114,6 +115,10 @@ export default function ChatPanel({ user, onOpenCitation }) {
 
   useEffect(() => {
     if (!activeConvId) return;
+    if (skipNextFetchRef.current) {
+      skipNextFetchRef.current = false;
+      return;
+    }
     api
       .getMessages(activeConvId)
       .then((data) => setMessages(data.messages || []))
@@ -167,6 +172,7 @@ export default function ChatPanel({ user, onOpenCitation }) {
         language,
         onMeta: (meta) => {
           if (meta.conversationId && !activeConvId) {
+            skipNextFetchRef.current = true;
             setActiveConvId(meta.conversationId);
           }
         },
