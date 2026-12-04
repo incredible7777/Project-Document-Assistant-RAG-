@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { config, hasValidGeminiKey } from './config.js';
-import { query } from './db.js';
+import { getSanitizedDbTarget, query } from './db.js';
 import { seedDatabase } from './services/seed.js';
 import authRoutes from './routes/auth.js';
 import documentRoutes from './routes/documents.js';
@@ -40,13 +40,19 @@ app.use((err, _req, res, _next) => {
 });
 
 async function start() {
+  console.log(`[boot] PostgreSQL target: ${getSanitizedDbTarget()}`);
   // Wait briefly for Postgres if starting alongside Docker Compose
   for (let attempt = 1; attempt <= 10; attempt++) {
     try {
       await query('SELECT 1');
       break;
     } catch (err) {
-      console.log(`[boot] Waiting for PostgreSQL (${attempt}/10)...`);
+      const detail =
+        err?.errors?.map((e) => e.message || e.code).join(' | ') ||
+        err?.message ||
+        err?.code ||
+        'unknown error';
+      console.log(`[boot] Waiting for PostgreSQL (${attempt}/10): ${detail}`);
       await new Promise((r) => setTimeout(r, 2000));
       if (attempt === 10) throw err;
     }

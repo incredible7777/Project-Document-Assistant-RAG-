@@ -1,5 +1,9 @@
 import pg from 'pg';
+import dns from 'dns';
 import { config } from './config.js';
+
+// Prefer IPv4 on cloud hosts like Render where outbound IPv6 is unavailable
+dns.setDefaultResultOrder('ipv4first');
 
 const { Pool } = pg;
 
@@ -8,8 +12,29 @@ const isLocalDb =
   config.databaseUrl.includes('127.0.0.1') ||
   config.databaseUrl.includes('@db:');
 
+function normalizeConnectionString(rawUrl) {
+  if (isLocalDb) return rawUrl;
+  try {
+    const parsed = new URL(rawUrl);
+    // Avoid pg-connection-string overriding rejectUnauthorized: false on sslmode=require
+    parsed.searchParams.delete('sslmode');
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
+export function getSanitizedDbTarget() {
+  try {
+    const parsed = new URL(config.databaseUrl);
+    return `${parsed.hostname}:${parsed.port || 5432}/${parsed.pathname.replace(/^\//, '')}`;
+  } catch {
+    return 'invalid-database-url';
+  }
+}
+
 export const pool = new Pool({
-  connectionString: config.databaseUrl,
+  connectionString: normalizeConnectionString(config.databaseUrl),
   max: 20,
   idleTimeoutMillis: 30000,
   ssl: isLocalDb ? false : { rejectUnauthorized: false },
