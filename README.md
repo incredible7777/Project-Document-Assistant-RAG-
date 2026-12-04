@@ -1,4 +1,4 @@
-# Rodic Project Document Assistant (Cited RAG Chatbot)
+#  Project Document Assistant (Cited RAG Chatbot)
 
 Full-stack RAG assistant for highway construction project documents (**NH-48 Six-Laning Corridor**), built with **Vite + React**, **Node.js + Express**, **PostgreSQL (`pgvector` + `tsvector`)**, and **Google Gemini (`@google/genai`)**.
 
